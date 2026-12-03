@@ -1,0 +1,408 @@
+---
+title: "class07"
+author: "Architha Dhavala (TSS:200330036)"
+date: "10/20/2026"
+format: html
+editor: visual
+---
+
+## Background
+
+Today we will explore some core machine learning methods that are very popular in bioinformatics. These include clustering and dimensionality reduction.
+
+## K-means
+
+The main function in base R for K-means clustering is called `kmeans()`. Before we go too deep, let's make up some simple data that we can cluster and know if we are getting good results or not.
+
+```{r}
+rnorm(10)
+```
+
+```{r}
+hist(rnorm(1000))
+```
+
+Give me 30 points centered at -3 and a second set with a mean of +3.
+
+```{r}
+rnorm(30, mean=-3)
+rnorm(30, mean=+3)
+```
+
+```{r}
+tmp <- c (rnorm(30, mean=-3), rnorm(30, mean=+3))
+x <- cbind(x=tmp, y=rev(tmp))
+x
+```
+
+```{r}
+plot(x)
+```
+
+```{r}
+kmeans(x, centers = 2)
+```
+
+> **Q. How many points are in each cluster?**
+
+```{r}
+k <- kmeans(x, centers=2)
+```
+
+```{r}
+k$size
+```
+
+> **Q. What component of your results object details cluster membership?**
+
+The `cluster` component shows which cluster each point belongs to.
+
+```{r}
+k$cluster
+```
+
+> **Q. What component of your results object details cluster centers?**
+
+The `centers` component gives the coordinates of each cluster center.
+
+```{r}
+k$centers
+```
+
+> **Q. Make a results figure of our data with points colored by cluster along with cluster centers.**
+
+```{r}
+plot(x, col = k$cluster)
+points(k$centers, col="blue", pch=15)
+```
+
+> **Q. Run kmeans again and cluster into 4 clusters, producing a results figure with points colored by cluster and showing the cluster centers.**
+
+```{r}
+k4 <- kmeans(x, centers=4)
+k4
+```
+
+```{r}
+plot(x, col = k4$cluster)
+points(k4$centers, col="blue", pch=15)
+```
+
+You need to tell K-means the number of clusters by setting the `centers` argument.
+
+One approach is to try different values for centers and then pick the best one.
+
+```{r}
+ans <- NULL
+for(i in 1:10){
+  km <- kmeans(x, centers=i)
+  ans <- c(ans, km$tot.withinss)
+}
+
+plot(ans, typ = "o",
+     xlab="Number of clusters",
+     ylab="Total sum of Squares Distance")
+```
+
+## Hierarchical Clustering
+
+The main function in base R for hierarchical clustering is called `hclust()`. This function does not take your raw data for clustering. You must first build a distance matrix from your data and pass this as input for `hclust()`.
+
+```{r}
+d <- dist(x)
+hc <- hclust(d)
+hc
+```
+
+```{r}
+plot(hc)
+```
+
+```{r}
+plot(hc)
+abline(h=8, col="red")
+```
+
+Once we have our `hclust` object, we can cut the tree to obtain clusters.
+
+```{r}
+cutree(hc, h=0)
+```
+
+You can use either the `h=` or `k=` arguments in `cutree()`.
+
+```{r}
+cutree(hc, k=4)
+```
+
+> **Q. Make a plot of input data x with your clusters from hclust(), colored by cluster membership from cutting the tree.**
+
+```{r}
+grps <- cutree(hc, h=8)
+plot(x, col=grps)
+```
+
+## Principal Component Analysis (PCA)
+
+PCA is a dimensionality reduction method that is popular for revealing patterns in complex datasets.
+
+## Analysis of UK food data
+
+Let's look at some data on eating habits of folks from the UK to see if there are patterns and trends that make some regions distinct from others.
+
+## Data import
+
+The data is made available in CSV format, so we can use `read.csv()`.
+
+```{r}
+x <- read.csv("https://tinyurl.com/UK-foods", row.names=1)
+x
+```
+
+> **Q1. How many rows and columns are in your new data frame named x? What R functions could you use to answer this question?**
+
+```{r}
+nrow(x)
+ncol(x)
+```
+
+There are 17 rows and 4 columns because I imported the first column as row names. Without setting the row names during import, there would initially be 5 columns. I can use `nrow()`, `ncol()`, or `dim()` to check the dimensions.
+
+```{r}
+head(x)
+```
+
+> **Q2. Which approach to solving the row-names problem do you prefer and why? Is one approach more robust than another under certain circumstances?**
+
+I think `row.names=1` is better in `read.csv()` because the first column is assigned as row names during import. This avoids having to remove the first column afterward. It is also safer to rerun because repeatedly using `x <- x[,-1]` would keep deleting columns.
+
+## Barplots
+
+```{r}
+barplot(as.matrix(x), beside=TRUE, col=rainbow(nrow(x)))
+```
+
+> **Q3. Changing what optional argument in the above barplot() function results in a stacked barplot?**
+
+When we change `beside=TRUE` to `beside=FALSE`, it makes the bars stacked instead of side by side. Leaving out this argument also produces stacked bars because `FALSE` is the default.
+
+```{r}
+barplot(as.matrix(x), beside=F,col=rainbow(nrow(x)))
+```
+
+## Barplots with ggplot
+
+```{r}
+library(ggplot2)
+
+x_long <- data.frame(
+  Food=rep(rownames(x), times=ncol(x)),
+  Country=rep(colnames(x), each=nrow(x)),
+  Consumption=as.vector(as.matrix(x))
+)
+
+ggplot(x_long) +
+  aes(x=Country, y=Consumption, fill=Food) +
+  geom_col(position="dodge") +
+  theme_bw()
+```
+
+> **Q4. Changing what optional argument in the above ggplot code results in a stacked barplot?**
+
+Changing `position="dodge"` to `position="stack"` makes the bars stacked. Removing the position argument also works because stacking is the default for `geom_col()`.
+
+```{r}
+ggplot(x_long) +
+  aes(x=Country, y=Consumption, fill=Food) +
+  geom_col(position="stack") +
+  theme_bw()
+```
+
+## Pairs plots and heatmaps
+
+One plot that can be useful for relatively small datasets is a pairs plot.
+
+```{r}
+pairs(x, col=rainbow(nrow(x)), pch=16)
+```
+
+> **Q5. Can you make sense of the pairs plot? What does it mean if a given point lies on the diagonal for a given plot?**
+
+Each panel compares food consumption between two countries, and each point represents a food type. A point on the diagonal where x equals y means that both countries consume the same amount of that food.
+
+```{r}
+library(pheatmap)
+pheatmap(as.matrix(x))
+```
+
+> **Q6. Based on the pairs and heatmap figures, which countries cluster together, and what does this suggest about their food consumption patterns? Can you easily tell the main differences between Northern Ireland and the other countries?**
+
+England, Wales, and Scotland group together more closely, suggesting that their food consumption patterns are more similar. Northern Ireland is more different from the others. I can see some differences, but it is difficult to tell which foods explain the main differences just from these plots.
+
+## PCA to the rescue!
+
+The main function in base R for PCA is called `prcomp()`.
+
+```{r}
+pca <- prcomp(t(x))
+```
+
+```{r}
+summary(pca)
+```
+
+```{r}
+attributes(pca)
+```
+
+```{r}
+pca$x
+```
+
+```{r}
+plot(pca$x[,1], pca$x[,2])
+```
+
+```{r}
+library(ggplot2)
+ggplot(pca$x) +
+  aes(PC1, PC2) +
+  geom_point(col=c("darkorange","red","blue","green"))
+```
+
+> **Q7. Complete the code to generate a plot of PC1 versus PC2 with country labels.**
+
+```{r}
+df <- as.data.frame(pca$x)
+df$Country <- rownames(df)
+
+ggplot(df) +
+  aes(x=PC1, y=PC2, label=Country) +
+  geom_point(size=3) +
+  geom_text(vjust=-0.5) +
+  xlim(-270, 500) +
+  xlab("PC1") +
+  ylab("PC2") +
+  theme_bw()
+```
+
+> **Q8. Customize your plot so that the colors of the country names match the colors in the UK and Ireland map and table.**
+
+```{r}
+country_colors <- c(
+  "England"="orange",
+  "Wales"="lightpink",
+  "Scotland"="lightblue",
+  "N.Ireland"="lightgreen"
+)
+
+ggplot(df) +
+  aes(x=PC1, y=PC2, label=Country, color=Country) +
+  geom_point(size=3) +
+  geom_text(vjust=-0.5, show.legend=FALSE) +
+  scale_color_manual(values=country_colors) +
+  xlim(-270, 500) +
+  xlab("PC1") +
+  ylab("PC2") +
+  theme_bw()
+```
+
+PC1 explains about 67.4% of the variation, and PC2 explains about 29.1%. Together, they explain about 96.5% of the variation, so these two components capture most of the differences in the dataset.
+
+## Scree plot
+
+```{r}
+v <- round(pca$sdev^2 / sum(pca$sdev^2) * 100)
+v
+```
+
+```{r}
+variance_df <- data.frame(
+  PC=factor(
+    paste0("PC", 1:length(v)),
+    levels=paste0("PC", 1:length(v))
+  ),
+  Variance=v
+)
+
+ggplot(variance_df) +
+  aes(x=PC, y=Variance) +
+  geom_col(fill="steelblue") +
+  xlab("Principal Component") +
+  ylab("Percent Variation") +
+  theme_bw()
+```
+
+## Variable loadings
+
+A loadings plot shows how the original variables contribute to each PC axis. This information is stored in `pca$rotation`.
+
+```{r}
+pca$rotation
+```
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC1, row.names(pca$rotation)) +
+  geom_col()
+```
+
+> **Q9. Generate a similar loadings plot for PC2. What two food groups feature prominently, and what does PC2 mainly tell us about?**
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC2, reorder(row.names(pca$rotation), PC2)) +
+  geom_col(fill="steelblue") +
+  xlab("PC2 Loading Score") +
+  ylab("") +
+  theme_bw()
+```
+
+Fresh potatoes and soft drinks contribute the most to PC2. PC2 mainly separates Wales and Scotland. Scotland consumes more soft drinks and fewer fresh potatoes than Wales.
+
+## PCA of RNA-seq data
+
+```{r}
+rna.data <- read.csv(
+  "https://tinyurl.com/expression-CSV",
+  row.names=1
+)
+
+head(rna.data)
+```
+
+> **Q10. How many genes and samples are in this dataset? How many PCs do you think it will take to have a useful overview of this dataset?**
+
+```{r}
+nrow(rna.data)
+ncol(rna.data)
+```
+
+There are 100 genes and 10 samples. PC1 alone explains about 92.6% of the variation, so it captures the main pattern. Using PC1 and PC2 together gives a useful overview and explains about 94.9% of the variation.
+
+```{r}
+rna.pca <- prcomp(t(rna.data), scale=TRUE)
+summary(rna.pca)
+```
+
+```{r}
+rna_df <- as.data.frame(rna.pca$x)
+rna_df$Sample <- rownames(rna_df)
+rna_df$Condition <- substr(rna_df$Sample, 1, 2)
+
+rna_variance <- round(
+  rna.pca$sdev^2 / sum(rna.pca$sdev^2) * 100,
+  1
+)
+
+ggplot(rna_df) +
+  aes(x=PC1, y=PC2, color=Condition, label=Sample) +
+  geom_point(size=3) +
+  geom_text(vjust=-0.5, show.legend=FALSE) +
+  scale_color_manual(values=c("wt"="red", "ko"="blue")) +
+  xlab(paste0("PC1 (", rna_variance[1], "%)")) +
+  ylab(paste0("PC2 (", rna_variance[2], "%)")) +
+  theme_bw()
+```
+
+The wild-type and knockout samples form two separate groups. This suggests that gene expression differs between the two conditions.
