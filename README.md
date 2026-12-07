@@ -20,7 +20,7 @@ My classwork from [BIMM143 at UC San Diego](https://bioboot.github.io/bimm143_F2
 - [Class 13](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%2013-15/class13/class13.md)
 - [Class 14](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%2013-15/class14/class14.md)
 - [Class 15](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%2013-15/class15/class15.md)
-- [Class 16 (PDF)](labs%2016-19/class16/class16.pdf)
+- [Class 16](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%2016-19/class16/class16.md)
 - [Class 17: Notebook](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%2016-19/class17/class17.md)
 - [Class 17: Part 2](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%2016-19/class17/class17P2.md)
 - [Class 18: Pertussis](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%2016-19/class18/class18.md)
