@@ -4,9 +4,9 @@ My classwork from [BIMM143 at UC San Diego](https://bioboot.github.io/bimm143_F2
 
 ## Lab work
 
-- [Class 01 (PDF)](labs%201-3/lab01-BIMM143.pdf)
-- [Class 02 (PDF)](labs%201-3/lab02-bimm143.pdf)
-- [Class 03 (PDF)](labs%201-3/lab03-bimm143.pdf)
+- [Class 01](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%201-3/lab01-BIMM143.md)
+- [Class 02](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%201-3/lab02-bimm143.md)
+- [Class 03](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%201-3/lab03-bimm143.md)
 - [Class 04](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%204-6/class%204/class04.md)
 - [Class 05](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%204-6/class%205/class05.md)
 - [Class 06](https://github.com/ar3dhav/bimm143_labsgit/blob/main/labs%204-6/class%206/class06.md)
