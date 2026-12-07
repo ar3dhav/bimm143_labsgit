@@ -82,7 +82,7 @@ arguments** (i.e. inputs I must give that dont have a default value.)
 sample( x = 1:10, size = 4)
 ```
 
-    [1]  7 10  3  5
+    [1] 1 8 5 6
 
 We can use this with “A”, “C”, “G” and “T” as input x to make random
 nucleotide sequences:
@@ -94,7 +94,7 @@ sample(x = c("A",
              "T"), size=6, replace = TRUE) 
 ```
 
-    [1] "G" "T" "T" "A" "A" "T"
+    [1] "C" "A" "T" "T" "T" "T"
 
 Cool! We have a working snippet of code that does something useful! This
 can serve as the “body” of our first `generate_dna()` function.
@@ -109,7 +109,7 @@ generate_dna <- function(len) {
 generate_dna(6)
 ```
 
-    [1] "A" "G" "G" "A" "G" "T"
+    [1] "T" "A" "G" "A" "T" "G"
 
 > **Q2b.** Your second version should optionally be able to return
 > either a multi-element vector of single character nucleotides (as
@@ -152,19 +152,19 @@ generate_dna(6, collapse = T)
 
     You picked TRUE!!!
 
-    [1] "TTAGGC"
+    [1] "TATTGG"
 
 ``` r
 generate_dna(6, collapse = F)
 ```
 
-    [1] "A" "C" "T" "C" "T" "A"
+    [1] "G" "T" "C" "A" "C" "C"
 
 ``` r
 generate_dna(6)
 ```
 
-    [1] "A" "C" "T" "G" "G" "G"
+    [1] "C" "C" "G" "A" "C" "G"
 
 > **Q2c** Finally, create a final version of your function that prints
 > out a FASTA format sequence with an id line indicating the sequence
@@ -192,7 +192,7 @@ x <- generate_dna(10, fasta=T)
 ```
 
     >length10
-    TAGTTTCTGG
+    GTTATCGTCA
 
 \##Write a generate_protein() function
 
@@ -234,56 +234,56 @@ x <- generate_protein(6, fasta=T)
 ```
 
     >length6
-    PPKAAA
+    YQRMCT
 
 ``` r
 x <- generate_protein(7, fasta=T)
 ```
 
     >length7
-    KYGDAHY
+    VVTIEKW
 
 ``` r
 x <- generate_protein(8, fasta=T)
 ```
 
     >length8
-    KVTNHQYT
+    HSQYPFVT
 
 ``` r
 x <- generate_protein(9, fasta=T)
 ```
 
     >length9
-    CEVDWMDDH
+    MMPNNCDHS
 
 ``` r
 x <- generate_protein(10, fasta=T)
 ```
 
     >length10
-    CGQYTRVSAT
+    EFGPAFAQIQ
 
 ``` r
 x <- generate_protein(11, fasta=T)
 ```
 
     >length11
-    ETDTVHNWNMM
+    VANNFDQKYTA
 
 ``` r
 x <- generate_protein(12, fasta=T)
 ```
 
     >length12
-    KVDAGYKFHTRR
+    MWGKNPDDTHYR
 
 ``` r
 x <- generate_protein(13, fasta=T)
 ```
 
     >length13
-    SETLMYPQHNVDA
+    LKGIRLELTYLTW
 
 We can do this with a `for()` loop. A `for()` loop iterates over each
 element of a sequence.
@@ -295,78 +295,78 @@ for(len in 1:10){
 ```
 
     >length1
-    K
+    Q
 
     >length2
-    YD
+    LS
 
     >length3
-    TVG
+    AYY
 
     >length4
-    KNVN
+    RQSW
 
     >length5
-    VHGFH
+    TTHCC
 
     >length6
-    VMNTPC
+    PYEGRM
 
     >length7
-    WVHTVCV
+    PLHREYV
 
     >length8
-    CIDEIKDF
+    EVQIGRED
 
     >length9
-    AESPWSLYG
+    PFLACHYCR
 
     >length10
-    SCCEFLRGPW
+    SHYPNKNDCW
 
 ``` r
 sapply(3:13, generate_protein, fasta=T)
 ```
 
     >length3
-    WSS
+    ETN
 
     >length4
-    RRVK
+    NFES
 
     >length5
-    FTQCG
+    GNIHG
 
     >length6
-    CWPYYP
+    TKLQHD
 
     >length7
-    QVMSCEN
+    GEHNMVW
 
     >length8
-    VGEWRYEL
+    TQKADWSP
 
     >length9
-    QYQVSPWIF
+    YHAVDFLLA
 
     >length10
-    AHVFMITGKK
+    MGLSDGRMAA
 
     >length11
-    DIENPADMHQD
+    HVCKYYTELPG
 
     >length12
-    NWPTSSNGPKLL
+    LHGMMVNAAIAE
 
     >length13
-    YSQHMTKLSCENV
+    WYNMGCGLENFNP
 
-     [1] ">length3\nWSS\n\n"            ">length4\nRRVK\n\n"          
-     [3] ">length5\nFTQCG\n\n"          ">length6\nCWPYYP\n\n"        
-     [5] ">length7\nQVMSCEN\n\n"        ">length8\nVGEWRYEL\n\n"      
-     [7] ">length9\nQYQVSPWIF\n\n"      ">length10\nAHVFMITGKK\n\n"   
-     [9] ">length11\nDIENPADMHQD\n\n"   ">length12\nNWPTSSNGPKLL\n\n" 
-    [11] ">length13\nYSQHMTKLSCENV\n\n"
+     [1] ">length3\nETN\n\n"            ">length4\nNFES\n\n"          
+     [3] ">length5\nGNIHG\n\n"          ">length6\nTKLQHD\n\n"        
+     [5] ">length7\nGEHNMVW\n\n"        ">length8\nTQKADWSP\n\n"      
+     [7] ">length9\nYHAVDFLLA\n\n"      ">length10\nMGLSDGRMAA\n\n"   
+     [9] ">length11\nHVCKYYTELPG\n\n"   ">length12\nLHGMMVNAAIAE\n\n" 
+    [11] ">length13\nWYNMGCGLENFNP\n\n"
 
 \##BLASTp search against nr - are your peptides “unqiue in nature” ? \>
 **Q5** Take your FASTA-formatted peptides from Q4 and run them as a
