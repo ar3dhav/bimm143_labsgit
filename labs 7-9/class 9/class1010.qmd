@@ -31,7 +31,7 @@ pdb <- data.frame(
              Other = c(32L, 0L, 0L, 1L, 0L, 4L, 37L),
              Total = c(224104, 14807, 17184, 5184, 244, 23, 261546)
        )
-View(pdb)
+head(pdb)
 pdb
 ```
 
@@ -61,10 +61,9 @@ This viewer is embeded into many newer bioinformatics databases including the PD
 
 ![Molecular surface display showing binding site/inhibitor](1HSG_surface.png)
 
+## Bio3D in R
 
-## Bio3D in R 
-
-The **bio3d** package is for structural bioinformatics and allows us to read structural data and perform bioinformatics analysis all within R itself. 
+The **bio3d** package is for structural bioinformatics and allows us to read structural data and perform bioinformatics analysis all within R itself.
 
 ```{r}
 library(bio3d)
@@ -74,6 +73,7 @@ hiv <- read.pdb("1hsg")
 ```{r}
 hiv
 ```
+
 ```{r}
 head(hiv$atom)
 ```
@@ -89,6 +89,7 @@ We can use the new **bio3d.view**
 ```{r}
 library(bio3dview)
 ```
+
 ```{r}
 view.pdb(hiv)
 ```
@@ -111,7 +112,7 @@ plot(m)
 ```
 
 Also make a little molecular moview (trajectory) for viewing in Mol-star
+
 ```{r}
 mktrj(m, file ="adk_dynamics.pdb")
 ```
-
